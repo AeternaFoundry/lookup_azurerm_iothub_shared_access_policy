@@ -5,12 +5,18 @@ Required:
     - iothub_name
     - name
     - resource_group_name
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     iothub_name         = string
     name                = string
     resource_group_name = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
@@ -18,7 +24,7 @@ EOT
         can(regex("[a-zA-Z0-9!._-]{1,64}", v.name))
       )
     ])
-    error_message = ""
+    error_message = "must match [a-zA-Z0-9!._-]{1,64}"
   }
   validation {
     condition = alltrue([
